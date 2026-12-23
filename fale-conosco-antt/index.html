@@ -1,0 +1,402 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Prévia da página Fale Conosco da Ouvidoria da ANTT">
+<title>Fale Conosco — ANTT (Prévia)</title>
+</head>
+<body>
+<style>
+/* ============================================================================
+   ANTT | FALE CONOSCO — PÁGINA PARA PLONE / GOV.BR
+   V3 — Banner aprovado, textos justificados, horário unificado e ícones PNG individuais
+
+   COMO PERSONALIZAR SEM MEXER NO LAYOUT:
+    1. CORES/FONTES: altere as variáveis no bloco 01.
+    2. BANNER: troque o src da imagem na seção "01 | BANNER" do HTML.
+    3. CANAIS: edite os títulos, textos e href em "02 | CANAIS".
+    4. PROTOCOLO: edite o href em "03 | ACOMPANHAMENTO".
+    5. ENDEREÇO/HORÁRIO: edite os textos em "04 | ATENDIMENTO PRESENCIAL".
+    6. HORÁRIO COMPARTILHADO: procure [EDITAR HORARIO HUMANO].
+    7. SAIBA MAIS: procure [EDITAR LINK OUVIDORIA].
+
+   BANNER NOVO: envie Banner_Fale_Conosco_Institucional.png para a
+   pasta "icones" do GitHub antes de publicar no Plone.
+   IMPORTANTE: página oficial ainda menciona sábado para o 166;
+   validar horário com a Ouvidoria antes da publicação.
+
+   IMPORTANTE: este código é apenas o conteúdo da página.
+   O cabeçalho, menu, título geral e rodapé GOV.BR já são fornecidos pelo Plone.
+   Todos os estilos são limitados à classe .antt-fale (não afetam outras abas).
+   Não depende de scripts, bibliotecas externas nem fontes de terceiros.
+   ============================================================================ */
+
+/* 01. PALETA E COMPORTAMENTO GERAL ----------------------------------------- */
+.antt-fale {
+  --azul: #0756B8;               /* Azul principal dos botões */
+  --marinho: #073F8F;            /* Azul institucional dos ícones */
+  --preto: #222222;              /* Títulos pretos, como na aba Dados */
+  --texto: #333333;              /* Textos descritivos */
+  --azul-claro: #EAF3FC;         /* Fundos suaves */
+  --linha: #E3E9EF;              /* Bordas e divisórias */
+  --verde: #219653;
+  --amarelo: #F4C20D;
+  --raio: 15px;                  /* Cantos dos cards */
+  --sombra: 0 3px 10px rgba(16, 50, 95, 0.07);
+  --largura: 1200px;
+
+  max-width: var(--largura);
+  width: 100%;
+  margin: 0 auto;
+  color: var(--texto);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.antt-fale, .antt-fale *, .antt-fale *::before, .antt-fale *::after { box-sizing:border-box; }
+.antt-fale h2, .antt-fale h3, .antt-fale p { margin:0; font-family:Arial,Helvetica,sans-serif !important; }
+.antt-fale p { text-align:justify; hyphens:auto; overflow-wrap:break-word; }
+.antt-fale a { font-family:Arial,Helvetica,sans-serif !important; }
+.antt-fale a:focus-visible { outline:3px solid #F2C300; outline-offset:4px; }
+
+/* 02. BANNER E PARÁGRAFO DE ABERTURA -------------------------------------- */
+.antt-fale .antt-fale-banner { margin: 6px 0 12px; }
+.antt-fale .antt-fale-banner img {
+  display:block; width:100%; height:auto; border:0 !important;
+  border-radius:15px; box-shadow:none !important;
+}
+.antt-fale .antt-fale-intro {
+  font-size:16px; line-height:1.65; margin: 8px 10px 30px;
+  text-align:justify;
+}
+
+/* Banner alternativo em telas pequenas: evita título ilegível no PNG largo. */
+.antt-fale .antt-fale-banner-mobile { display:none; }
+/* 03. TÍTULOS DAS SEÇÕES -------------------------------------------------- */
+.antt-fale .antt-fale-section { margin: 28px 0 34px; }
+.antt-fale .antt-fale-heading { display:flex; align-items:center; gap:13px; margin-bottom:8px; }
+.antt-fale .antt-fale-heading::before {
+  content:""; display:block; width:6px; height:29px; flex:0 0 6px;
+  border-radius:3px; background:var(--azul);
+}
+.antt-fale .antt-fale-heading h2 {
+  color:var(--preto) !important; font-size:26px; font-weight:700;
+  line-height:1.2;
+}
+.antt-fale .antt-fale-section-sub { font-size:15px; margin:0 0 18px 19px; color:#4B5563; }
+
+/* 04. CARDS DOS QUATRO CANAIS --------------------------------------------- */
+.antt-fale .antt-fale-canais {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:16px; align-items:stretch;
+}
+.antt-fale .antt-fale-card {
+  display:flex; flex-direction:column; min-width:0; min-height:282px;
+  padding:19px 17px 16px; border:1px solid var(--linha);
+  border-radius:var(--raio); background:#FFF; box-shadow:var(--sombra);
+  transition:transform .24s ease, box-shadow .24s ease;
+}
+.antt-fale .antt-fale-card:hover { transform:translateY(-6px); box-shadow:0 14px 27px rgba(16,50,95,.13); }
+.antt-fale .antt-fale-card-icon, .antt-fale .antt-fale-small-icon {
+  width:56px; height:56px; flex:0 0 56px; display:flex; align-items:center;
+  justify-content:center; color:var(--azul); background:var(--azul-claro);
+  border-radius:18px;
+}
+.antt-fale .antt-fale-card-icon svg { width:34px; height:34px; display:block; }
+.antt-fale .antt-fale-card h3 {
+  font-size:22px; font-weight:700; color:var(--preto) !important;
+  margin:13px 0 8px; line-height:1.2;
+}
+.antt-fale .antt-fale-bar { width:42px; height:4px; border-radius:5px; background:var(--amarelo); margin-bottom:12px; }
+.antt-fale .antt-fale-card.is-verde .antt-fale-bar { background:var(--verde); }
+.antt-fale .antt-fale-card p { font-size:14px; line-height:1.55; margin:0 0 17px; text-align:justify; }
+.antt-fale .antt-fale-card a.antt-fale-action {
+  display:flex; justify-content:center; align-items:center; gap:8px; margin-top:auto;
+  padding:10px 9px; min-height:41px; width:100%; border-radius:9px;
+  background:var(--azul); color:white !important; font-size:13px;
+  font-weight:700; text-align:center; text-decoration:none; line-height:1.25;
+  transition:filter .2s ease;
+}
+.antt-fale .antt-fale-card a.antt-fale-action:hover {filter:brightness(.90); text-decoration:none;}
+.antt-fale .antt-fale-card a.antt-fale-action.is-pale {background:#DFEFFD; color:var(--marinho) !important;}
+.antt-fale .antt-fale-card a.antt-fale-action.is-green {background:#E1F5E5; color:#116B37 !important;}
+.antt-fale .antt-fale-action svg {width:16px; height:16px; flex:0 0 16px;}
+.antt-fale .antt-fale-phone {text-decoration:none; color:inherit;}
+
+/* 05. CONSULTA DE PROTOCOLOS ---------------------------------------------- */
+.antt-fale .antt-fale-protocolo {
+  display:flex; align-items:center; gap:19px; min-height:105px;
+  border:1px solid var(--linha); border-radius:14px; padding:16px 22px;
+  background:#FFF; box-shadow:var(--sombra);
+}
+.antt-fale .antt-fale-small-icon {border-radius:50%; width:66px; height:66px; flex:0 0 66px;}
+.antt-fale .antt-fale-small-icon svg {width:38px; height:38px; display:block;}
+.antt-fale .antt-fale-proto-text {min-width:0; flex:1; border-left:2px solid var(--linha); padding-left:20px;}
+.antt-fale .antt-fale-proto-text h3 {color:var(--preto) !important; font-size:19px; line-height:1.25; margin-bottom:5px;}
+.antt-fale .antt-fale-proto-text p {font-size:14px; color:#4B5563;}
+.antt-fale .antt-fale-proto-button {
+  display:inline-flex; align-items:center; justify-content:center;
+  min-height:42px; min-width:195px; padding:9px 15px;
+  border-radius:8px; background:var(--azul); color:white !important;
+  text-decoration:none; font-weight:700; font-size:14px; text-align:center;
+}
+.antt-fale .antt-fale-proto-button:hover {background:var(--marinho); text-decoration:none;}
+
+/* 06. ENDEREÇO E HORÁRIOS ------------------------------------------------- */
+.antt-fale .antt-fale-presencial {
+  display:grid; grid-template-columns:1.3fr .95fr; gap:0;
+  align-items:center; background:#FFF; border:1px solid var(--linha);
+  border-radius:14px; box-shadow:var(--sombra); padding:21px 19px;
+}
+.antt-fale .antt-fale-info-col {display:flex; align-items:flex-start; gap:16px; padding:0 14px; min-width:0;}
+.antt-fale .antt-fale-info-col + .antt-fale-info-col {border-left:1px solid #CDD6E1; padding-left:23px;}
+.antt-fale .antt-fale-info-col .antt-fale-small-icon {width:53px;height:53px;flex:0 0 53px;}
+.antt-fale .antt-fale-info-col .antt-fale-small-icon svg {width:29px;height:29px;}
+.antt-fale .antt-fale-info-col h3 {font-size:16px;line-height:1.25;margin:0 0 6px;color:var(--preto) !important;}
+.antt-fale .antt-fale-info-col p {font-size:14px;line-height:1.55; text-align:justify;}
+
+/* 07. ATENDIMENTO HUMANO — HORÁRIO COMPARTILHADO -----------------------
+   Evita repetir o mesmo horário nos cards 166, WhatsApp e Chat.
+   [EDITAR HORARIO HUMANO] Edite o texto no HTML após os quatro cards. */
+.antt-fale .antt-fale-hours {
+  display:flex; gap:12px; align-items:flex-start;
+  margin-top:17px; padding:14px 18px;
+  border:1px solid #D8E8F7; border-radius:12px; background:var(--azul-claro);
+}
+.antt-fale .antt-fale-hours-icon {
+  width:27px; height:27px; flex:0 0 27px;
+  display:flex; align-items:center; justify-content:center; color:var(--azul);
+}
+.antt-fale .antt-fale-hours-icon svg {width:25px;height:25px;display:block;}
+.antt-fale .antt-fale-hours p {font-size:14px; line-height:1.55; margin:0;text-align:justify;}
+.antt-fale .antt-fale-hours strong {color:var(--preto);}
+
+/* 08. CONHEÇA MAIS — CONVITE À PÁGINA OFICIAL DA OUVIDORIA ---------------
+   [EDITAR LINK OUVIDORIA] O destino do botão fica no href do HTML. */
+.antt-fale .antt-fale-saiba {
+  display:flex; align-items:center; gap:18px; margin:22px 0 6px;
+  padding:20px 22px; border:1px solid var(--linha);
+  background:linear-gradient(110deg,#F7FAFD,#EAF3FC);
+  border-radius:15px;
+}
+.antt-fale .antt-fale-saiba-icon {
+  width:55px; height:55px; flex:0 0 55px; border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--azul); background:white; border:1px solid #D5E9FC;
+}
+.antt-fale .antt-fale-saiba-icon svg {width:29px;height:29px;display:block;}
+.antt-fale .antt-fale-saiba-text {flex:1;min-width:0;}
+.antt-fale .antt-fale-saiba-text h2 {
+  font-size:20px;line-height:1.3;color:var(--preto) !important; margin:0 0 5px;
+}
+.antt-fale .antt-fale-saiba-text p {font-size:14px;line-height:1.5;margin:0;}
+.antt-fale .antt-fale-saiba-link {
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:11px 17px;min-height:42px;border-radius:9px;white-space:nowrap;
+  text-decoration:none;color:var(--azul) !important;background:white;
+  border:1px solid var(--azul);font-size:14px;font-weight:700;
+}
+.antt-fale .antt-fale-saiba-link:hover {background:#E1EFFC;text-decoration:underline;}
+
+/* 09. RESPONSIVIDADE ------------------------------------------------------ */
+@media (max-width:1000px) {
+  .antt-fale .antt-fale-canais {grid-template-columns:repeat(2,minmax(0,1fr));}
+  .antt-fale .antt-fale-card {min-height:240px;}
+}
+@media (max-width:670px) {
+  .antt-fale .antt-fale-canais {grid-template-columns:1fr;}
+  .antt-fale .antt-fale-banner img { display:none; }
+  .antt-fale .antt-fale-banner-mobile {
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    min-height:128px; border-radius:14px; padding:17px 17px 17px 21px;
+    border-left:5px solid var(--azul); background:linear-gradient(115deg,#f8fbff,#eaf3fc);
+  }
+  .antt-fale .antt-fale-banner-mobile strong {color:var(--marinho);font-size:25px;line-height:1.15;display:block;}
+  .antt-fale .antt-fale-banner-mobile small {color:#424B59;font-size:14px;line-height:1.4;display:block;margin-top:6px;}
+  .antt-fale .antt-fale-banner-mobile svg {width:60px;height:60px;flex:0 0 60px;color:var(--azul);}
+  .antt-fale .antt-fale-intro {text-align:justify;}
+  .antt-fale .antt-fale-card {min-height:0;}
+  .antt-fale .antt-fale-heading h2 {font-size:22px;}
+  .antt-fale .antt-fale-intro {margin:12px 0 22px;font-size:15px;}
+  .antt-fale .antt-fale-section-sub {margin-left:0;}
+  .antt-fale .antt-fale-protocolo {flex-wrap:wrap;gap:12px;padding:15px;}
+  .antt-fale .antt-fale-proto-text {flex:1 1 calc(100% - 95px);padding-left:12px;}
+  .antt-fale .antt-fale-proto-button {width:100%;}
+  .antt-fale .antt-fale-saiba {flex-wrap:wrap;padding:16px;gap:12px;}
+  .antt-fale .antt-fale-saiba-link {width:100%;}
+  .antt-fale .antt-fale-presencial {grid-template-columns:1fr;gap:17px;}
+  .antt-fale .antt-fale-info-col {padding:0;}
+  .antt-fale .antt-fale-info-col + .antt-fale-info-col {border-left:0;border-top:1px solid var(--linha);padding:18px 0 0;}
+}
+@media (prefers-reduced-motion:reduce) {
+  .antt-fale .antt-fale-card {transition:none;}
+  .antt-fale .antt-fale-card:hover {transform:none;}
+}
+
+
+/* =====================================================================
+   V3 — ÍCONES PNG INDIVIDUAIS (substituem somente os SVGs ilustrativos)
+   ---------------------------------------------------------------------
+   ONDE ALTERAR OS TAMANHOS:
+   • --icone-card: 76px (4 canais)
+   • --icone-protocolo: 66px (consulta)
+   • --icone-presencial: 56px (endereço e horário presencial)
+   • --icone-horario: 38px (aviso do horário humano)
+   • --icone-ouvidoria: 55px (bloco Conheça mais)
+   As imagens dos ícones estão na pasta icones/ e têm 512 × 512 px.
+   Para substituir imagens, edite src="..." no HTML (Ctrl+F: Icone_).
+   ===================================================================== */
+.antt-fale {
+  --icone-card: 76px;
+  --icone-protocolo: 66px;
+  --icone-presencial: 56px;
+  --icone-horario: 38px;
+  --icone-ouvidoria: 55px;
+}
+.antt-fale .antt-fale-card-icon {
+  width:var(--icone-card);height:var(--icone-card);
+  flex:0 0 var(--icone-card);background:transparent;border-radius:50%;
+}
+.antt-fale .antt-fale-card-icon img {
+  width:100%;height:100%;display:block;object-fit:contain;
+}
+.antt-fale .antt-fale-small-icon {
+  width:var(--icone-protocolo);height:var(--icone-protocolo);
+  flex:0 0 var(--icone-protocolo);background:transparent;
+}
+.antt-fale .antt-fale-small-icon img {
+  display:block;width:100%;height:100%;object-fit:contain;
+}
+.antt-fale .antt-fale-info-col .antt-fale-small-icon {
+  width:var(--icone-presencial);height:var(--icone-presencial);
+  flex:0 0 var(--icone-presencial);
+}
+.antt-fale .antt-fale-hours-icon {
+  width:var(--icone-horario);height:var(--icone-horario);
+  flex:0 0 var(--icone-horario);
+}
+.antt-fale .antt-fale-hours-icon img {
+  display:block;width:100%;height:100%;object-fit:contain;
+}
+.antt-fale .antt-fale-saiba-icon {
+  width:var(--icone-ouvidoria);height:var(--icone-ouvidoria);
+  flex:0 0 var(--icone-ouvidoria);background:transparent;border:0;
+}
+.antt-fale .antt-fale-saiba-icon img {
+  display:block;width:100%;height:100%;object-fit:contain;
+}
+.antt-fale .antt-fale-banner-mobile img {
+  display:block;width:58px;height:58px;object-fit:contain;flex:0 0 58px;
+}
+/* Texto justificado apenas nos parágrafos; títulos e botões ficam alinhados. */
+.antt-fale p { text-align:justify !important; }
+/* Ajustes de alinhamento e foco no Plone sem interferir em outras páginas. */
+.antt-fale img {max-width:100%;}
+@media(max-width:670px) {
+  .antt-fale .antt-fale-card-icon {--icone-card:70px;}
+  .antt-fale .antt-fale-banner-mobile img {width:58px;height:58px;}
+}
+</style>
+<!-- ===========================================================================
+   FALE CONOSCO — OUVIDORIA DA ANTT
+   Este bloco NÃO inclui cabeçalho/menu/rodapé do GOV.BR.
+   O banner é um PNG institucional com ilustração de atendente e headset.
+   [ALTERAR BANNER] Troque o src da imagem abaixo depois de enviá-la ao GitHub.
+   [ALTERAR LINKS] Procure href= nos cards e no acompanhamento de protocolo.
+   [ALTERAR TEXTOS] Edite diretamente os textos das respectivas seções.
+   =========================================================================== -->
+<!--
+  V3: Os oito ícones PNG e o banner são arquivos individuais.
+  Antes de publicar, envie todos os PNGs de icones/ para o repositório:
+  github.com/Calldass/antt-ouvidoria-assets/tree/main/icones
+  Mantenha os nomes dos arquivos, pois os src usam raw.githubusercontent.com.
+  As imagens são ilustrativas. Não alteram o funcionamento dos links.
+--><div class="antt-fale">
+<!-- 01 | BANNER -------------------------------------------------------- -->
+<div class="antt-fale-banner">
+<img alt="Fale com a ANTT. Sua voz faz a diferença. Ilustração de uma atendente com headset e elementos de comunicação." height="724" src="icones/Banner_Fale_Conosco_Institucional.png" width="2171"/>
+<!-- Banner equivalente para dispositivos móveis; texto legível. -->
+<div class="antt-fale-banner-mobile">
+<div><strong>Fale com a ANTT</strong><small>Sua voz faz a diferença.</small></div>
+<img alt="Ícone de atendimento telefônico" height="512" src="icones/Icone_Central166.png" width="512"/>
+</div>
+</div>
+<p class="antt-fale-intro">A Ouvidoria da ANTT está à disposição para ouvir você e oferecer orientações sobre os serviços regulados pela Agência. Utilize os canais abaixo para registrar manifestações ou esclarecer dúvidas.</p>
+<!-- 02 | CANAIS DE ATENDIMENTO ----------------------------------------- -->
+<section aria-labelledby="antt-fale-titulo-canais" class="antt-fale-section">
+<div class="antt-fale-heading"><h2 id="antt-fale-titulo-canais">Escolha seu canal de atendimento</h2></div>
+<div class="antt-fale-canais">
+<!-- CARD A: Fala.BR | Para alterar o destino, edite href="..." -->
+<article class="antt-fale-card">
+<div class="antt-fale-card-icon"><img alt="Ícone ilustrativo do Fala.BR" height="512" loading="lazy" src="icones/Icone_FaleBR.png" width="512"/></div>
+<h3>Fala.BR</h3><div aria-hidden="true" class="antt-fale-bar"></div>
+<p>Registre reclamações, solicitações, denúncias, elogios e sugestões por meio da plataforma oficial de Ouvidoria.</p>
+<a aria-label="Registrar manifestação no Fala.BR (abre em nova aba)" class="antt-fale-action" href="https://falabr.cgu.gov.br/web/home?modoOuvidoria=1" rel="noopener noreferrer" target="_blank">Registrar manifestação <span aria-hidden="true">↗</span></a>
+</article>
+<!-- CARD B: WhatsApp | Canal institucional, apenas mensagens de texto -->
+<article class="antt-fale-card">
+<div class="antt-fale-card-icon"><img alt="Ícone ilustrativo do WhatsApp" height="512" loading="lazy" src="icones/Icone_WhatsApp.png" width="512"/></div>
+<h3>WhatsApp</h3><div aria-hidden="true" class="antt-fale-bar"></div>
+<p>Envie mensagens para esclarecer dúvidas e obter informações sobre os serviços da ANTT.</p>
+<a aria-label="Conversar com a ANTT pelo WhatsApp, número 61 99688-4306 (abre em nova aba)" class="antt-fale-action is-green" href="https://api.whatsapp.com/send?phone=5561996884306" rel="noopener noreferrer" target="_blank">(61) 99688-4306 <span aria-hidden="true">↗</span></a>
+</article>
+<!-- CARD C: Central 166 | Link telefônico, compatível com celulares -->
+<article class="antt-fale-card is-verde">
+<div class="antt-fale-card-icon"><img alt="Ícone ilustrativo da Central 166" height="512" loading="lazy" src="icones/Icone_Central166.png" width="512"/></div>
+<h3>Central 166</h3><div aria-hidden="true" class="antt-fale-bar"></div>
+<p>Ligue gratuitamente para obter informações, orientações e atendimento sobre os serviços da ANTT.</p>
+<a aria-label="Ligar gratuitamente para a Central 166" class="antt-fale-action is-pale" href="tel:166">Ligue 166 <span aria-hidden="true">☎</span></a>
+</article>
+<!-- CARD D: Chat Online | URL divulgada na página Formas de contato -->
+<article class="antt-fale-card is-verde">
+<div class="antt-fale-card-icon"><img alt="Ícone ilustrativo do chat online" height="512" loading="lazy" src="icones/Icone_ChatOnline.png" width="512"/></div>
+<h3>Chat Online</h3><div aria-hidden="true" class="antt-fale-bar"></div>
+<p>Tire dúvidas e receba orientações diretamente pela internet, sem precisar ligar.</p>
+<a aria-label="Acessar chat da Ouvidoria da ANTT (abre em nova aba)" class="antt-fale-action is-pale" href="https://chat-antt.mtxapi.io/" rel="noopener noreferrer" target="_blank">Acessar o chat <span aria-hidden="true">↗</span></a>
+</article>
+</div>
+<!-- [EDITAR HORARIO HUMANO] Alterar aqui somente se houver mudança oficial. -->
+<div class="antt-fale-hours" role="note">
+<div class="antt-fale-hours-icon"><img alt="Ícone de calendário e horário do atendimento humano" height="512" loading="lazy" src="icones/Icone_Horario.png" width="512"/></div>
+<p><strong>Horário de atendimento humano:</strong> de segunda a sexta-feira, das 7h às 19h, na Central 166, no WhatsApp e no Chat. A Central 166 e o WhatsApp também oferecem atendimento eletrônico 24 horas.</p>
+</div>
+</section>
+<!-- 03 | ACOMPANHAMENTO DE PROTOCOLOS --------------------------------- -->
+<section aria-labelledby="antt-fale-titulo-protocolo" class="antt-fale-section">
+<div class="antt-fale-heading"><h2 id="antt-fale-titulo-protocolo">Acompanhe sua solicitação</h2></div>
+<div class="antt-fale-protocolo">
+<div class="antt-fale-small-icon"><img alt="Ícone de consulta de protocolo" height="512" loading="lazy" src="icones/Icone_ConsultarProtocolo.png" width="512"/></div>
+<div class="antt-fale-proto-text"><h3>Consultar protocolo</h3><p>Acompanhe o andamento da sua manifestação na plataforma Fala.BR utilizando o número do protocolo e o código de acesso.</p></div>
+<a aria-label="Consultar protocolo na plataforma Fala.BR (abre em nova aba)" class="antt-fale-proto-button" href="https://falabr.cgu.gov.br/web/home" rel="noopener noreferrer" target="_blank">Consultar protocolo ↗</a>
+</div>
+</section>
+<!-- 04 | ATENDIMENTO PRESENCIAL E CORRESPONDÊNCIA ---------------------- -->
+<section aria-labelledby="antt-fale-titulo-presencial" class="antt-fale-section">
+<div class="antt-fale-heading"><h2 id="antt-fale-titulo-presencial">Atendimento presencial e correspondência</h2></div>
+<div class="antt-fale-presencial">
+<div class="antt-fale-info-col">
+<div class="antt-fale-small-icon"><img alt="Ícone de localização e endereço" height="512" loading="lazy" src="icones/Icone_Endereco.png" width="512"/></div>
+<div><h3>Endereço</h3><p>Agência Nacional de Transportes Terrestres – ANTT<br/>Setor de Clubes Esportivos Sul (SCES), Lote 10, Trecho 03, Projeto Orla, Polo 8, Bloco A, Térreo — Brasília/DF<br/>CEP: 70200-003</p></div>
+</div>
+<div class="antt-fale-info-col">
+<div class="antt-fale-small-icon"><img alt="Ícone de calendário do horário presencial" height="512" loading="lazy" src="icones/Icone_Horario.png" width="512"/></div>
+<div><h3>Horário de atendimento</h3><p>De segunda a sexta-feira, das 8h às 12h e das 14h às 18h, exceto feriados.</p></div>
+</div>
+</div>
+</section>
+<!-- 05 | CONHEÇA MAIS SOBRE A OUVIDORIA -------------------------------
+       [EDITAR LINK OUVIDORIA] Atualize somente href="..." se a URL mudar.
+       A página abaixo contém dados institucionais e conteúdo público da Ouvidoria.
+  -->
+<section aria-labelledby="antt-fale-saiba-title" class="antt-fale-saiba">
+<div class="antt-fale-saiba-icon"><img alt="Ícone informativo sobre a Ouvidoria" height="512" loading="lazy" src="icones/Icone_SobreOuvidoria.png" width="512"/></div>
+<div class="antt-fale-saiba-text">
+<h2 id="antt-fale-saiba-title">Conheça mais sobre a Ouvidoria</h2>
+<p>Saiba como a Ouvidoria atua e conheça os conteúdos e informações disponíveis à sociedade.</p>
+</div>
+<a aria-label="Conhecer a página da Ouvidoria da ANTT (abre em nova aba)" class="antt-fale-saiba-link" href="https://www.gov.br/antt/pt-br/canais-atendimento/ouvidoria" rel="noopener noreferrer" target="_blank">Conhecer a Ouvidoria <span aria-hidden="true">↗</span></a>
+</section>
+</div>
+</body>
+</html>
